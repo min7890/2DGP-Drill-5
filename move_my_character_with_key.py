@@ -57,6 +57,10 @@ dir_x = 0
 dir_y = 0
 
 
+def isInGround(x, y):
+    pass
+
+
 while running:
     clear_canvas()
 
@@ -66,6 +70,7 @@ while running:
     update_canvas()
     handle_evenets()
     frame = (frame + 1) % 8
+    isInGround(x, y)
     x += dir_x * 5
     y += dir_y * 5
     delay(0.05)
