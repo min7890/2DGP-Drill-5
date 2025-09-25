@@ -67,6 +67,9 @@ def isInGround(x, y, dir_x, dir_y):
     elif dir_y == 1:
         if y > TUK_HEIGHT - 110:
             return False
+    elif dir_y == -1:
+        if y < 110:
+            return False
 
 
     return True
