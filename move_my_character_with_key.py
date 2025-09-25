@@ -6,10 +6,21 @@ tuk_ground = load_image('TUK_GROUND.png')
 
 
 def handle_evenets():
+    global running
+
+    events = get_events()
+    for event in events:
+        if event.type == SDL_QUIT:
+            running = False
+        elif event.type == SDL_KEYDOWN and event.key == SDLK_ESCAPE:
+            running = False
+
     pass
 
 
-while True:
+running = True
+
+while running:
     clear_canvas()
 
     tuk_ground.draw(TUK_WIDTH // 2, TUK_HEIGHT // 2)
