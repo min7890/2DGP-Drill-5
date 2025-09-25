@@ -58,7 +58,12 @@ dir_y = 0
 
 
 def isInGround(x, y, dir_x, dir_y):
+    if dir_x == 1:
+        if x > TUK_WIDTH - 25:
+            return False
 
+
+    return True
     pass
 
 
@@ -71,9 +76,9 @@ while running:
     update_canvas()
     handle_evenets()
     frame = (frame + 1) % 8
-    isInGround(x, y, dir_x, dir_y)
-    x += dir_x * 5
-    y += dir_y * 5
+    if isInGround(x, y, dir_x, dir_y):
+        x += dir_x * 5
+        y += dir_y * 5
     delay(0.05)
 
     pass
