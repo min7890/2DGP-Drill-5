@@ -21,8 +21,10 @@ def handle_evenets():
             if event.key == SDLK_LEFT:
                 print("Left Key Down")
                 dir_x -= 1
+                prev_move = 0
             elif event.key == SDLK_RIGHT:
                 dir_x += 1
+                prev_move = 1
                 print("Right Key Down")
             elif event.key == SDLK_UP:
                 dir_y += 1
