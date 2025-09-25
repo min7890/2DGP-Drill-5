@@ -61,6 +61,9 @@ def isInGround(x, y, dir_x, dir_y):
     if dir_x == 1:
         if x > TUK_WIDTH - 25:
             return False
+    elif dir_x == -1:
+        if x < 25:
+            return False
 
 
     return True
