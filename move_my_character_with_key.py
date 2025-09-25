@@ -10,6 +10,7 @@ def handle_evenets():
     global running, dir_x, dir_y
 
     global x, y
+    global prev_move
 
     events = get_events()
     for event in events:
@@ -34,9 +35,11 @@ def handle_evenets():
         elif event.type == SDL_KEYUP:
             if event.key == SDLK_LEFT:
                 dir_x += 1
+                prev_move = 0
                 print("Left Key Up")
             elif event.key == SDLK_RIGHT:
                 dir_x -= 1
+                prev_move = 1
                 print("Right Key Up")
             elif event.key == SDLK_UP:
                 dir_y -= 1
@@ -55,6 +58,7 @@ y = TUK_HEIGHT // 2
 frame = 0
 dir_x = 0
 dir_y = 0
+prev_move = 0 # 0:기본,왼쪽, 1:오른쪽
 
 
 def isInGround(x, y, dir_x, dir_y):
@@ -91,6 +95,11 @@ def move_right():
 
 
 def idle():
+    if dir_x == 0 and dir_y == 0:
+        if prev_move == 0:
+            character.clip_draw(frame * 100, 200, 100, 100, x, y)
+        elif prev_move == 1:
+            character.clip_draw(frame * 100, 300, 100, 100, x, y)
     print("Idle")
     pass
 
