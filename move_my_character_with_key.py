@@ -82,6 +82,8 @@ def move_left():
 
 
 def move_right():
+    if dir_x == 1:
+        character.clip_draw(frame * 100, 100, 100, 100, x, y)
     print("Move Right")
     pass
 
@@ -95,7 +97,7 @@ while running:
     clear_canvas()
 
     tuk_ground.draw(TUK_WIDTH // 2, TUK_HEIGHT // 2)
-    character.clip_draw(frame * 100, 100, 100, 100, x, y)
+    # character.clip_draw(frame * 100, 100, 100, 100, x, y)
     move_left()
     move_right()
     idle()
