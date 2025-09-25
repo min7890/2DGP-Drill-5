@@ -76,11 +76,26 @@ def isInGround(x, y, dir_x, dir_y):
     pass
 
 
+def move_left():
+    pass
+
+
+def move_right():
+    pass
+
+
+def idle():
+    pass
+
+
 while running:
     clear_canvas()
 
     tuk_ground.draw(TUK_WIDTH // 2, TUK_HEIGHT // 2)
     character.clip_draw(frame * 100, 100, 100, 100, x, y)
+    move_left()
+    move_right()
+    idle()
 
     update_canvas()
     handle_evenets()
