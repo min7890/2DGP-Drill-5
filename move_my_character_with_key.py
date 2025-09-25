@@ -77,14 +77,17 @@ def isInGround(x, y, dir_x, dir_y):
 
 
 def move_left():
+    print("Move Left")
     pass
 
 
 def move_right():
+    print("Move Right")
     pass
 
 
 def idle():
+    print("Idle")
     pass
 
 
