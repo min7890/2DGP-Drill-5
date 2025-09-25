@@ -7,7 +7,9 @@ tuk_ground = load_image('TUK_GROUND.png')
 character = load_image('animation_sheet.png')
 
 def handle_evenets():
-    global running
+    global running, dir_x
+
+    global x, y
 
     events = get_events()
     for event in events:
@@ -17,7 +19,9 @@ def handle_evenets():
         elif event.type == SDL_KEYDOWN:
             if event.key == SDLK_LEFT:
                 print("Left Key Down")
+                dir_x -= 1
             elif event.key == SDLK_RIGHT:
+                dir_x += 1
                 print("Right Key Down")
             elif event.key == SDLK_UP:
                 print("Up Key Down")
@@ -27,8 +31,10 @@ def handle_evenets():
                 running = False
         elif event.type == SDL_KEYUP:
             if event.key == SDLK_LEFT:
+                dir_x += 1
                 print("Left Key Up")
             elif event.key == SDLK_RIGHT:
+                dir_x -= 1
                 print("Right Key Up")
             elif event.key == SDLK_UP:
                 print("Up Key Up")
@@ -43,6 +49,7 @@ running = True
 x = TUK_WIDTH // 2
 y = TUK_HEIGHT // 2
 frame = 0
+dir_x = 0
 
 
 while running:
@@ -54,6 +61,7 @@ while running:
     update_canvas()
     handle_evenets()
     frame = (frame + 1) % 8
+    x += dir_x * 5
     delay(0.05)
 
     pass
