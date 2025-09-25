@@ -5,6 +5,7 @@ open_canvas(TUK_WIDTH, TUK_HEIGHT)
 tuk_ground = load_image('TUK_GROUND.png')
 
 
+
 def handle_evenets():
     global running
 
@@ -12,8 +13,28 @@ def handle_evenets():
     for event in events:
         if event.type == SDL_QUIT:
             running = False
-        elif event.type == SDL_KEYDOWN and event.key == SDLK_ESCAPE:
-            running = False
+
+        elif event.type == SDL_KEYDOWN:
+            if event.key == SDLK_LEFT:
+                print("Left Key Down")
+            elif event.key == SDLK_RIGHT:
+                print("Right Key Down")
+            elif event.key == SDLK_UP:
+                print("Up Key Down")
+            elif event.key == SDLK_DOWN:
+                print("Down Key Down")
+            elif event.key == SDLK_ESCAPE:
+                running = False
+        elif event.type == SDL_KEYUP:
+            if event.key == SDLK_LEFT:
+                print("Left Key Up")
+            elif event.key == SDLK_RIGHT:
+                print("Right Key Up")
+            elif event.key == SDLK_UP:
+                print("Up Key Up")
+            elif event.key == SDLK_DOWN:
+                print("Down Key Up")
+
 
     pass
 
