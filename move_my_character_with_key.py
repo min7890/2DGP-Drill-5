@@ -93,6 +93,9 @@ def move_left():
 def move_right():
     if dir_x == 1:
         character.clip_draw(frame * 100, 100, 100, 100, x, y)
+    elif prev_move == 1:
+        if dir_y == -1 or dir_y == 1:
+            character.clip_draw(frame * 100, 100, 100, 100, x, y)
     print("Move Right")
     pass
 
