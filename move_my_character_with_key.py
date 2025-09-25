@@ -83,6 +83,9 @@ def isInGround(x, y, dir_x, dir_y):
 def move_left():
     if dir_x == -1:
         character.clip_draw(frame * 100, 0, 100, 100, x, y)
+    elif prev_move == 0:
+        if dir_y == -1 or dir_y == 1:
+            character.clip_draw(frame * 100, 0, 100, 100, x, y)
     print("Move Left")
     pass
 
