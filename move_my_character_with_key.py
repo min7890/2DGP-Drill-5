@@ -49,8 +49,6 @@ def handle_evenets():
             elif event.key == SDLK_DOWN:
                 dir_y += 1
                 print("Down Key Up")
-
-
     pass
 
 
@@ -78,7 +76,6 @@ def isInGround(x, y, dir_x, dir_y):
         if y < 110:
             return False
 
-
     return True
     pass
 
@@ -102,7 +99,6 @@ def move_right():
     print("Move Right")
     pass
 
-
 def idle():
     if dir_x == 0 and dir_y == 0:
         if prev_move == 0:
@@ -112,12 +108,10 @@ def idle():
     print("Idle")
     pass
 
-
 while running:
     clear_canvas()
 
     tuk_ground.draw(TUK_WIDTH // 2, TUK_HEIGHT // 2)
-    # character.clip_draw(frame * 100, 100, 100, 100, x, y)
     move_left()
     move_right()
     idle()
@@ -129,7 +123,6 @@ while running:
         x += dir_x * 5
         y += dir_y * 5
     delay(0.05)
-
     pass
 
 close_canvas()
